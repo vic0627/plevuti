@@ -1,0 +1,85 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn"],
+  "env": {
+    "node": true
+  },
+  "ignorePatterns": ["dist", "node_modules"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn",
+    "style": "warn",
+    "pedantic": "warn"
+  },
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/no-require-imports": "error",
+    "@typescript-eslint/no-var-requires": "error",
+    "@typescript-eslint/prefer-ts-expect-error": "warn",
+    "@typescript-eslint/no-import-type-side-effects": "error",
+    "@typescript-eslint/no-floating-promises": "error",
+    "@typescript-eslint/no-misused-promises": "warn",
+    "@typescript-eslint/consistent-type-imports": [
+      "warn",
+      { "prefer": "type-imports", "fixStyle": "separate-type-imports" }
+    ],
+    "@typescript-eslint/no-empty-object-type": "warn",
+    "@typescript-eslint/prefer-nullish-coalescing": "warn",
+    "@typescript-eslint/prefer-promise-reject-errors": "warn",
+    "@typescript-eslint/no-deprecated": "warn",
+    "@typescript-eslint/no-unsafe-type-assertion": "warn",
+    "@typescript-eslint/use-unknown-in-catch-callback-variable": "warn",
+    "@typescript-eslint/prefer-for-of": "warn",
+    "@typescript-eslint/prefer-includes": "warn",
+    "@typescript-eslint/no-unnecessary-template-expression": "warn",
+    "@typescript-eslint/consistent-type-assertions": [
+      "warn",
+      { "assertionStyle": "as", "objectLiteralTypeAssertions": "never" }
+    ],
+    "@typescript-eslint/no-confusing-void-expression": "warn",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-nested-ternary": "warn",
+    "complexity": ["warn", 15],
+    "max-depth": ["warn", 4],
+    "curly": ["warn", "multi-line"],
+    "func-style": ["warn", "declaration", { "allowArrowFunctions": true }],
+    "no-magic-numbers": [
+      "warn",
+      {
+        "ignore": [-1, 0, 1, 2],
+        "ignoreEnums": true,
+        "ignoreArrayIndexes": true
+      }
+    ],
+    "import/no-cycle": "warn",
+    "import/no-duplicates": "warn",
+    "import/no-default-export": "off",
+    "import/prefer-default-export": "off",
+    "import/no-named-export": "off",
+    "import/no-nodejs-modules": "off",
+    "unicorn/prefer-node-protocol": "warn",
+    "unicorn/consistent-function-scoping": "warn",
+    "unicorn/no-useless-length-check": "warn",
+    "unicorn/no-empty-file": "warn",
+    "unicorn/filename-case": "off",
+    "id-length": [
+      "warn",
+      {
+        "min": 2,
+        "exceptions": ["_", "i", "j", "k", "n", "t", "x", "y", "z"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["*.config.*", "rolldown.config.*"],
+      "rules": {
+        "unicorn/prefer-import-meta-properties": "off",
+        "sort-keys": "off",
+        "sort-imports": "off",
+        "no-magic-numbers": "off"
+      }
+    }
+  ]
+}

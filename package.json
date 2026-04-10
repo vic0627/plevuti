@@ -19,7 +19,8 @@
   },
   "scripts": {
     "build": "rolldown -c",
-    "lint": "oxlint",
+    "dev": "rolldown -c -w",
+    "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt . --check",
     "typecheck": "tsc --noEmit",

@@ -1,1 +1,1 @@
-export { hello } from "./lib/hello.js";
+export { hello } from '~/hello.js'

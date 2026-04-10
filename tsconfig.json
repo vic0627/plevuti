@@ -10,7 +10,11 @@
     "isolatedDeclarations": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "rootDir": "src"
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./src/lib/*"]
+    }
   },
   "include": ["src/**/*.ts"]
 }
