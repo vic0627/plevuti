@@ -1,0 +1,45 @@
+{
+  "name": "plevuti",
+  "version": "0.0.1",
+  "description": "Library scaffold: Rolldown compile to dist (preserveModules, no bundle)",
+  "bin": {
+    "plevuti": "./dist/bin/plevuti"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rolldown -c",
+    "lint": "oxlint",
+    "format": "oxfmt .",
+    "format:check": "oxfmt . --check",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "oxfmt": "^0.44.0",
+    "oxlint": "^1.59.0",
+    "oxlint-tsgolint": "^0.18.0",
+    "rolldown": "^1.0.0-rc.15",
+    "rolldown-plugin-dts": "^0.23.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0",
+    "vite-ssg": "^28.0.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.0.0",
+    "vue-router": "^4.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

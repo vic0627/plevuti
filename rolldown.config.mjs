@@ -1,0 +1,52 @@
+import { chmodSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "rolldown";
+import { dts } from "rolldown-plugin-dts";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  experimental: {
+    attachDebugInfo: "none",
+  },
+  input: {
+    index: path.join(root, "src/index.ts"),
+    "bin/plevuti": path.join(root, "src/bin/cli.ts"),
+  },
+  plugins: [
+    dts({
+      cwd: root,
+      tsconfig: path.join(root, "tsconfig.json"),
+      entry: ["src/**/*.ts", "!src/bin/**"],
+    }),
+    {
+      name: "plevuti-cli-executable",
+      renderChunk(code, chunk) {
+        if (chunk.name === "bin/plevuti") {
+          return { code: `#!/usr/bin/env node\n${code}` };
+        }
+      },
+      writeBundle() {
+        try {
+          chmodSync(path.join(root, "dist/bin/plevuti"), 0o755);
+        } catch {
+          // Windows or missing file
+        }
+      },
+    },
+  ],
+  output: {
+    dir: path.join(root, "dist"),
+    format: "esm",
+    preserveModules: true,
+    preserveModulesRoot: path.join(root, "src"),
+    entryFileNames(chunk) {
+      if (chunk.name === "bin/plevuti") {
+        return "bin/plevuti";
+      }
+      return "[name].js";
+    },
+    chunkFileNames: "[name].js",
+  },
+});
