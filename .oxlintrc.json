@@ -40,6 +40,7 @@
     "@typescript-eslint/no-confusing-void-expression": "warn",
     "eqeqeq": ["error", "always", { "null": "ignore" }],
     "no-nested-ternary": "warn",
+    "no-ternary": "off",
     "complexity": ["warn", 15],
     "max-depth": ["warn", 4],
     "curly": ["warn", "multi-line"],
