@@ -1,3 +1,6 @@
+import type { PluginOption } from 'vite'
+import type { OutputOptions as RolldownOutputOptions } from 'rolldown'
+
 type Route = string
 
 type Locale = string
@@ -5,14 +8,6 @@ type Locale = string
 type Variant = string
 
 type RouteMode = 'tree' | 'flat'
-
-export type { Route, Locale, Variant, RouteMode }
-
-import type { PluginOption } from 'vite'
-
-type InjectionType = 'inline' | 'bundle'
-
-type Phase = 'pre' | 'post'
 
 interface RouteHiddenRule {
   route: Route | RegExp | (Route | RegExp)[]
@@ -76,7 +71,7 @@ type TemplateAppendTarget = 'head' | 'body' | `pre-${'head' | 'body'}`
 
 interface TemplateInjectMethod {
   /**
-   * If true, code will be bundled via esbuild and wrap with script tag before injection.
+   * If true, code will be bundled via rolldown and wrap with script tag before injection.
    * if false, code will remain unprocessed.
    * @default true
    */
@@ -86,6 +81,7 @@ interface TemplateInjectMethod {
    */
   appendTo?: TemplateAppendTarget
   scriptTagAttrs?: Record<string, undefined | null | string>
+  outputOptions?: RolldownOutputOptions
 }
 
 interface TemplateInjectOption {
@@ -99,9 +95,11 @@ interface TemplateInjectOption {
 
 interface UserConfig {
   route?: RouteMode | RouteOption
-  variant?: VariantOption
   locale?: LocaleOption
+  variant?: VariantOption
   injects?: TemplateInjectOption | TemplateInjectOption[]
   plugins?: PluginOption[]
   env?: Record<string, string>
 }
+
+export type { Route, Locale, Variant, RouteMode }
