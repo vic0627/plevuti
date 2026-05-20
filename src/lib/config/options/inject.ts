@@ -1,34 +1,87 @@
-import type { Locale, Route, Variant } from '~/types.js'
-import type { OutputOptions as RolldownOutputOptions } from 'rolldown'
+import type {
+  InjectMethod,
+  InjectOption,
+  InjectTarget,
+  Locale,
+  Path,
+  TemplateAppendTarget,
+  Variant,
+} from '~/types.js'
+import { isArray, isPlainObject, isString } from '~/utils.js'
 
-type TemplateAppendTarget = 'head' | 'body' | `pre-${'head' | 'body'}`
+interface ResolvedInjectTarget {
+  route?: Path[]
+  locale?: Locale[]
+  variant?: Variant[]
+  appendTo: TemplateAppendTarget
+}
 
-interface InjectMethod {
-  /**
-   * If true, code will be bundled via rolldown and wrap with script tag before injection.
-   * if false, code will remain unprocessed.
-   * @default true
-   */
-  bundle?: boolean
+interface ResolvedInjectMethod {
+  bundle: boolean
   scriptTagAttrs?: Record<string, undefined | null | string>
-  outputOptions?: RolldownOutputOptions
+  outputOptions?: InjectMethod['outputOptions']
 }
 
-interface InjectTarget {
-  route?: Route | Route[]
-  locale?: Locale | Locale[]
-  variant?: Variant | Variant[]
-  /**
-   * @default 'head'
-   */
-  appendTo?: TemplateAppendTarget
-}
-
-interface InjectOption {
+interface ResolvedInjectOption {
   path: string
-  /**
-   * If not provided,
-   */
-  target?: Route | Route[] | InjectTarget
-  method?: InjectMethod
+  target: ResolvedInjectTarget
+  method: ResolvedInjectMethod
+}
+
+const toStringArray = <Value extends string>(
+  value: Value | Value[] | undefined,
+): Value[] | undefined => {
+  if (isString(value)) {
+    return [value as Value]
+  }
+  if (isArray(value)) {
+    return value as Value[]
+  }
+  return undefined
+}
+
+const normalizeTarget = (target: InjectOption['target']): ResolvedInjectTarget => {
+  if (isString(target) || isArray(target)) {
+    return { appendTo: 'head', route: toStringArray(target as Path | Path[]) }
+  }
+
+  if (isPlainObject<InjectTarget>(target)) {
+    return {
+      appendTo: target.appendTo ?? 'head',
+      locale: toStringArray(target.locale),
+      route: toStringArray(target.route),
+      variant: toStringArray(target.variant),
+    }
+  }
+
+  return { appendTo: 'head' }
+}
+
+const normalizeMethod = (method?: InjectMethod): ResolvedInjectMethod => ({
+  bundle: method?.bundle ?? true,
+  outputOptions: method?.outputOptions,
+  scriptTagAttrs: method?.scriptTagAttrs,
+})
+
+const injectOptionResolver = (option?: InjectOption | InjectOption[]): ResolvedInjectOption[] => {
+  if (!option) {
+    return []
+  }
+  const options = isArray(option) ? (option as InjectOption[]) : [option]
+  return options.map((inject) => ({
+    method: normalizeMethod(inject.method),
+    path: inject.path,
+    target: normalizeTarget(inject.target),
+  }))
+}
+
+export {
+  injectOptionResolver,
+  type InjectMethod,
+  type InjectOption,
+  type InjectTarget,
+  type ResolvedInjectMethod,
+  type ResolvedInjectOption,
+  type ResolvedInjectTarget,
+  type TemplateAppendTarget,
 }

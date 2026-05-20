@@ -70,15 +70,19 @@
         "min": 2,
         "exceptions": ["_", "i", "j", "k", "n", "t", "x", "y", "z"]
       }
-    ]
+    ],
+    "sort-keys": "off",
+    "sort-imports": "off",
+    "import/consistent-type-specifier-style": "off",
+    "eslint/max-lines-per-function": "off",
+    "eslint/max-statements": "off",
+    "eslint/init-declaration": "off"
   },
   "overrides": [
     {
       "files": ["*.config.*", "rolldown.config.*"],
       "rules": {
         "unicorn/prefer-import-meta-properties": "off",
-        "sort-keys": "off",
-        "sort-imports": "off",
         "no-magic-numbers": "off"
       }
     }

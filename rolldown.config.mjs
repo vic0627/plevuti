@@ -6,8 +6,21 @@ import { dts } from 'rolldown-plugin-dts'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const EXECUTABLE_MODE = 0o755
+const externalPackages = [
+  'rolldown',
+  'vite',
+  'vite-ssg',
+  'vite-ssg/node',
+  'vue',
+  'vue-i18n',
+  'vue-router',
+]
+
+const isExternal = (id) =>
+  id.startsWith('node:') || externalPackages.some((pkg) => id === pkg || id.startsWith(`${pkg}/`))
 
 export default defineConfig({
+  external: isExternal,
   resolve: {
     alias: {
       '~': path.join(root, 'src/lib'),

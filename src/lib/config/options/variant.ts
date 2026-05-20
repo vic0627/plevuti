@@ -1,51 +1,46 @@
-import { isArray, isPlainObject, isString } from '~/utils.js'
-import type { Variant } from '~/types.js'
-
-interface VariantBase {
-  name: Variant
-  /**
-   * The path of the base.
-   * must start with and end with a slash `/`.
-   */
-  path?: string
-}
-
-interface VariantOption {
-  /**
-   * The current variant.+
-   */
-  current: Variant
-  /**
-   * The variant bases. at least one base is required.
-   */
-  bases: VariantBase[]
-  hidden?: Variant | Variant[]
-}
+import type { Variant, VariantBase, VariantOption } from '~/types.js'
+import { isPlainObject } from '~/utils.js'
 
 interface ResolvedVariantOption {
   current: Variant
-  bases: VariantBase[]
-  hidden: Variant[]
+  bases: Required<VariantBase>[]
 }
 
-const variantOptionResolver = (option?: VariantOption): ResolvedVariantOption => {
-  const resolved: ResolvedVariantOption = {
-    bases: [],
-    current: '',
-    hidden: [],
-  }
+const normalizeBase = (base?: string): string => base ?? '/'
 
-  if (isPlainObject<VariantOption>(option)) {
-    resolved.current = option.current
-    resolved.bases = option.bases
-    if (isString(option.hidden)) {
-      resolved.hidden.push(option.hidden)
-    } else if (isArray(option.hidden)) {
-      resolved.hidden.push(...option.hidden)
-    }
+const assertBase = (base: string, variant: string): void => {
+  if (!base.startsWith('/') || !base.endsWith('/')) {
+    throw new Error(`Invalid base for variant "${variant}": base must start and end with "/".`)
   }
-
-  return resolved
 }
 
-export { variantOptionResolver, type VariantBase, type VariantOption, type ResolvedVariantOption }
+const variantOptionResolver = (option?: VariantOption): ResolvedVariantOption | undefined => {
+  if (!isPlainObject<VariantOption>(option)) {
+    return undefined
+  }
+
+  const bases = option.bases.map((base) => {
+    const resolvedBase = normalizeBase(base.base)
+    assertBase(resolvedBase, base.name)
+    return { base: resolvedBase, name: base.name }
+  })
+
+  if (!bases.some((base) => base.name === option.current)) {
+    throw new Error(
+      `Invalid current variant "${option.current}": current variant must exist in bases.`,
+    )
+  }
+
+  return {
+    bases,
+    current: option.current,
+  }
+}
+
+export {
+  variantOptionResolver,
+  type ResolvedVariantOption,
+  type Variant,
+  type VariantBase,
+  type VariantOption,
+}

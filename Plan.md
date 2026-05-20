@@ -301,10 +301,8 @@ interface UserConfig {
   - Implement `plevuti()` Vite plugin, virtual module resolution, HTML template handling, Vite config merge, and HTML transform injection.
 - Create `src/lib/vite/virtual.ts`
   - Centralize virtual module IDs and generated source strings.
-- Create `src/lib/vite/setup.ts`
-  - Load and validate optional setup files and named `setup` export.
 - Modify `src/bin/cli.ts`
-  - Replace hello CLI with `plevuti dev` and `plevuti build`.
+  - Replace scaffold CLI with `plevuti dev` and `plevuti build`.
 - Modify `src/index.ts`
   - Export public API.
 - Add tests under `tests/`.
@@ -315,6 +313,7 @@ interface UserConfig {
 ### Task 1: Add Test Harness
 
 **Files:**
+
 - Modify: `package.json`
 - Create: `vitest.config.ts`
 - Create: `tests/core/render-routes.test.ts`
@@ -342,6 +341,7 @@ Expected: fails because `src/lib/core/render-routes.ts` does not exist yet.
 ### Task 2: Align Package Metadata and Public Config Types
 
 **Files:**
+
 - Modify: `package.json`
 - Modify: `src/lib/types.ts`
 - Modify: `src/index.ts`
@@ -366,6 +366,7 @@ Expected: public type assertions and typecheck pass.
 ### Task 3: Implement Config Resolvers
 
 **Files:**
+
 - Modify: `src/lib/config/options/route.ts`
 - Modify: `src/lib/config/options/locale.ts`
 - Modify: `src/lib/config/options/variant.ts`
@@ -403,6 +404,7 @@ Expected: config resolver tests and typecheck pass.
 ### Task 4: Implement Path Scanner
 
 **Files:**
+
 - Create: `src/lib/core/path.ts`
 - Test: `tests/core/path.test.ts`
 
@@ -427,6 +429,7 @@ Expected: paths are exactly `/`, `/foo`, `/foo/bar`.
 ### Task 5: Implement Locale Scanner
 
 **Files:**
+
 - Create: `src/lib/core/locale.ts`
 - Test: `tests/core/locale.test.ts`
 
@@ -449,6 +452,7 @@ Expected: locales are exactly `en`, `zh`, and invalid locale filenames throw.
 ### Task 6: Implement Route Rendering
 
 **Files:**
+
 - Create: `src/lib/core/render-routes.ts`
 - Test: `tests/core/render-routes.test.ts`
 
@@ -489,6 +493,7 @@ Expected: clean nested and flat route examples pass.
 ### Task 7: Implement Hidden Filtering
 
 **Files:**
+
 - Create: `src/lib/core/hidden.ts`
 - Test: `tests/core/hidden.test.ts`
 
@@ -509,6 +514,7 @@ Expected: hidden rules remove only matching rendered route candidates.
 ### Task 8: Implement Optional Variant Resolution
 
 **Files:**
+
 - Create: `src/lib/core/variant.ts`
 - Test: `tests/core/variant.test.ts`
 
@@ -528,6 +534,7 @@ Expected: omitted and configured variant behavior is deterministic.
 ### Task 9: Implement Inline Script Injection
 
 **Files:**
+
 - Create: `src/lib/core/inject.ts`
 - Test: `tests/core/inject.test.ts`
 
@@ -574,8 +581,8 @@ Expected: target matching, raw injection, bundled injection, attrs, IIFE overrid
 ### Task 10: Implement Generated App and Optional User Setup
 
 **Files:**
+
 - Create: `src/lib/vite/template.ts`
-- Create: `src/lib/vite/setup.ts`
 - Create: `src/lib/vite/virtual.ts`
 - Test: `tests/vite/generated-app.test.ts`
 
@@ -586,7 +593,7 @@ Expected: target matching, raw injection, bundled injection, attrs, IIFE overrid
 - [ ] Generate vue-i18n setup only when locale messages exist.
 - [ ] Use vue-i18n composition mode with `legacy: false`.
 - [ ] Import and call user named `setup` after Plevuti built-ins when `setup` is configured.
-- [ ] Throw when configured setup file is missing or does not export named `setup`.
+- [ ] Throw when configured setup file is missing, and let generated module import fail clearly when it does not export named `setup`.
 - [ ] Run:
 
 ```bash
@@ -599,6 +606,7 @@ Expected: generated app source and setup validation are correct.
 ### Task 11: Implement Vite Plugin
 
 **Files:**
+
 - Create: `src/lib/vite/plugin.ts`
 - Modify: `src/index.ts`
 - Test: `tests/vite/plugin.test.ts`
@@ -627,6 +635,7 @@ Expected: plugin emits expected virtual module source, config merge behavior is 
 ### Task 12: Implement CLI
 
 **Files:**
+
 - Modify: `src/bin/cli.ts`
 - Create: `src/lib/config/load.ts`
 - Test: `tests/cli/cli.test.ts`
@@ -651,6 +660,7 @@ Expected: CLI builds and command behavior is covered.
 ### Task 13: Add Integration Fixtures
 
 **Files:**
+
 - Create: `tests/fixtures/basic/plevuti.config.ts`
 - Create: `tests/fixtures/basic/src/App.vue`
 - Create: `tests/fixtures/basic/src/setup.ts`
@@ -689,6 +699,7 @@ Expected: fixtures build and produce the required output paths and HTML content.
 ### Task 14: Documentation and Cleanup
 
 **Files:**
+
 - Modify: `README.md`
 - Modify: `package.json`
 
